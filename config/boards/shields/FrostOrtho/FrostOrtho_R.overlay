@@ -58,7 +58,7 @@
 };
 
 / {
-    // 精密（レイヤー8を押さえている間、カーソル移動量をさらに1/2倍 → 実質375）
+    // 精密（レイヤー8を押さえている間、カーソル移動量をさらに1/3倍 → 実質250）
     precise_runtime_input_processor: precise_runtime_input_processor {
         compatible = "zmk,input-processor-runtime";
         processor-label = "precise";
@@ -67,7 +67,7 @@
         y-codes = <INPUT_REL_Y>;
         active-layers = <BIT(8)>;
         scale-multiplier = <1>;
-        scale-divisor = <2>;
+        scale-divisor = <3>;
         track-remainders;
         #input-processor-cells = <0>;
     };
