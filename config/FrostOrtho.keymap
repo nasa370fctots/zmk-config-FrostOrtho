@@ -67,7 +67,7 @@
 };
 
 / {
-    // コンボは Base でだけ効かせる
+    // 無線のコンボは Base だけ、Esc のコンボはどのレイヤーでも
     combos {
         compatible = "zmk,combos";
 
@@ -75,6 +75,11 @@
             key-positions = <3 4>;   // R + T（押さえている間だけ無線のレイヤー）
             bindings = <&mo BT>;
             layers = <BASE>;
+        };
+
+        esc_qw {
+            key-positions = <0 1>;   // Q + W＝Esc（どのレイヤーでも）
+            bindings = <&kp ESC>;
         };
     };
 
@@ -110,9 +115,9 @@
             display-name = "Base";
             bindings = <
 &kp Q              &kp W         &kp E         &kp R      &kp T                           &kp Y            &kp U       &kp I        &kp O         &kp P
-&mt LCTRL A        &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &mt RCTRL MINUS
-&mt LSHFT Z        &kp X         &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &kp PERIOD    &mt RSHFT SLASH
-&lt MACRO LANG2     &kp LGUI      &kp LALT      &kp SPACE  &lt NUM TAB  &mo NAV            &lt SYM ENTER    &kp BSPC    &lt NUM DEL  &kp ESC       &lt MACRO LANG1
+&kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &kp MINUS
+&mt LSHFT Z        &kp X         &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &kp PERIOD    &kp SLASH
+&lt MACRO TAB       &kp LGUI      &kp LALT      &lt NUM LANG2 &lt NAV LANG1 &kp BSPC      &kp SPACE        &lt SYM ENTER &lt NUM DEL  &kp ESC       &mo MACRO
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -121,7 +126,7 @@
         symbol_layer {
             display-name = "記号";
             bindings = <
-&kp LS(LBKT)       &kp LS(N7)    &kp LS(N2)    &kp EQUAL       &kp LS(EQUAL)              &kp INT1         &kp RBKT       &kp BSLH       &trans      &kp LS(N5)
+&kp LS(LBKT)       &kp LS(N7)    &kp LS(N2)    &kp EQUAL       &kp LS(EQUAL)              &kp INT1         &kp RBKT       &kp BSLH       &kp LS(N5)  &trans
 &kp LBKT           &kp LS(N4)    &kp LS(SLASH) &kp LS(N1)      &kp LS(N6)                 &kp LS(N3)       &kp LS(N8)     &kp LS(N9)     &kp SEMI    &kp LS(INT1)
 &kp MINUS          &kp LS(INT1)  &kp SLASH     &kp LS(INT_YEN) &kp INT1                   &trans           &kp LS(RBKT)   &kp LS(BSLH)   &kp SQT     &trans
 &trans             &trans        &trans        &trans          &trans        &trans       &trans           &trans         &trans         &trans      &trans
@@ -129,7 +134,7 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 2 数字（Tab の長押しで右手の数字、Del の長押しで左手の F キー）
+        // 2 数字（英数の長押しで右手の数字、Del の長押しで左手の F キー）
         number_layer {
             display-name = "数字";
             bindings = <
@@ -141,11 +146,11 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 3 移動（左の親指の右端を押さえている間）
+        // 3 移動（かなの長押し）
         nav_layer {
             display-name = "移動";
             bindings = <
-&trans             &kp LC(Z)     &trans        &kp LC(Y)  &kp LC(C)                       &kp LG(TAB)      &kp PG_UP    &kp UP      &kp PG_DN     &kp LG(LS(S))
+&kp ESC            &kp LC(Z)     &trans        &kp LC(Y)  &kp LC(C)                       &kp LG(TAB)      &kp PG_UP    &kp UP      &kp PG_DN     &kp LG(LS(S))
 &kp LGUI           &kp LALT      &kp LCTRL     &kp LSHFT  &kp LC(V)                       &kp HOME         &kp LEFT     &kp DOWN    &kp RIGHT     &kp END
 &trans             &trans        &trans        &trans     &kp LC(X)                       &trans           &kp LG(LEFT) &kp LG(UP)  &kp LG(DOWN)  &kp LG(RIGHT)
 &trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans      &trans        &kp LG(L)
@@ -166,7 +171,7 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 5 スクロール（マウスのレイヤーで P を押さえている間。ボールがスクロールになる。キーは置かない）
+        // 5 スクロール（マウスのレイヤーで ; の右を押さえている間。ボールがスクロールになる。キーは置かない）
         scroll_layer {
             display-name = "スクロール";
             bindings = <
@@ -183,15 +188,15 @@
         mouse_layer {
             display-name = "マウス";
             bindings = <
-&trans             &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &trans           &mkp MB1     &mkp MB2      &mkp MB3     &mo SCROLL
-&kp LCTRL          &trans        &trans        &mouse_gesture &trans                      &trans           &mouse_gesture &trans     &mo PRECISE  &mo FAST
+&trans             &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &trans           &mkp MB1     &mkp MB2      &mkp MB3     &mo FAST
+&kp LCTRL          &trans        &trans        &mouse_gesture &trans                      &trans           &mouse_gesture &trans     &mo PRECISE  &mo SCROLL
 &kp LSHFT          &kp LC(X)     &kp LC(C)     &kp LC(V)  &trans                          &trans           &kp LC(R)    &kp LA(LEFT) &kp LA(RIGHT) &trans
 &kp LC(W)          &trans        &kp LC(LS(T)) &kp LC(T)  &mo FAST     &mo PRECISE        &trans           &trans       &trans        &trans       &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 7 マクロ（右の親指の右端を押さえている間。中身はこれから）
+        // 7 マクロ（右の親指の右端、または Tab の長押し。中身はこれから）
         macro_layer {
             display-name = "マクロ";
             bindings = <
