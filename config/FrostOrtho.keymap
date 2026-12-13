@@ -118,6 +118,18 @@
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31 32 33 34 35>; // 左手のキー（親指も含む）
         };
+        // マウスのレイヤーの左の親指の右端（Base の かな の位置）。押さえればスクロール、短く押せば かな
+        // hold-while-undecided：押した瞬間からスクロールにして、ボールをすぐ転がしても カーソルが動かないようにする。短く離したら かな を出す
+        // かな を出してもマウスのレイヤーには残るが、次に打つ文字（マウスのレイヤーで空いているキー）でいつもどおり抜ける
+        lt_scroll: lt_scroll {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+            hold-while-undecided;
+            bindings = <&mo>, <&kp>;
+        };
     };
 
     keymap {
@@ -204,7 +216,7 @@
 &trans             &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &kp LG(TAB)      &mkp MB1     &mkp MB2      &mkp MB3     &mo FAST
 &kp LC(X)          &kp LC(C)     &kp LC(V)     &mouse_gesture &mo PRECISE                 &trans           &mouse_gesture &trans     &mo PRECISE  &mo SCROLL
 &kp LSHFT          &kp LCTRL     &kp LALT      &trans     &mo FAST                        &kp LC(R)        &kp LA(LEFT) &kp LA(RIGHT) &trans        &trans
-&trans             &trans         &trans         &trans     &kp SPACE    &mo SCROLL         &trans           &trans       &trans        &trans       &trans
+&trans             &trans         &trans         &trans     &kp SPACE    &lt_scroll SCROLL LANG1 &trans           &trans       &trans        &trans       &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
