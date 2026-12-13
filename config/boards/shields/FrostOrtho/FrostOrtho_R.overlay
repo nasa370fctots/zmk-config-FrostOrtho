@@ -49,8 +49,9 @@
     y-codes = <INPUT_REL_Y>;
     xy-to-scroll-enabled;
     active-layers = <BIT(5)>;
-    scale-multiplier = <2>; // スクロール量2/3倍
-    scale-divisor = <3>;
+    scale-multiplier = <1>; // スクロール量1/2倍（2/3倍は少し速かった）
+    scale-divisor = <2>;
+    track-remainders; // 端数を持ち越して、ゆっくり転がしたときも止まらずに少しずつ進む
     x-invert; // スクロール方向調整
     y-invert;
     axis-snap-mode = <AXIS_SNAP_MODE_Y>; // 基本は縦に固定
