@@ -29,8 +29,9 @@
 
 // カーソル移動 + AML
 &mouse_runtime_input_processor {
-    scale-multiplier = <2>; // カーソル移動量2/3倍
+    scale-multiplier = <1>; // カーソル移動量1/3倍（センサー1500 → 実質500。前の2/3倍＝実質1000は速すぎた）
     scale-divisor = <3>;
+    track-remainders; // 割り切れない端数を持ち越して、ゆっくり動かしてもカクつかないようにする
     x-invert; // カーソルの移動方向調整
     y-invert;
 
@@ -57,7 +58,7 @@
 };
 
 / {
-    // 精密（レイヤー8を押さえている間、カーソル移動量をさらに1/2倍）
+    // 精密（レイヤー8を押さえている間、カーソル移動量をさらに1/2倍 → 実質250）
     precise_runtime_input_processor: precise_runtime_input_processor {
         compatible = "zmk,input-processor-runtime";
         processor-label = "precise";
@@ -71,7 +72,7 @@
         #input-processor-cells = <0>;
     };
 
-    // 高速（レイヤー9を押さえている間、カーソル移動量をさらに2倍）
+    // 高速（レイヤー9を押さえている間、カーソル移動量をさらに2倍 → 実質1000）
     fast_runtime_input_processor: fast_runtime_input_processor {
         compatible = "zmk,input-processor-runtime";
         processor-label = "fast";

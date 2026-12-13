@@ -42,7 +42,7 @@
     quick-tap-ms = <150>; // 短く押した直後にもう一度押さえると、そのキーの連打になる（Del の連続削除など）
 };
 
-// マウスジェスチャー（マウスのレイヤーの H・G を押さえてボールを転がす）
+// マウスジェスチャー（マウスのレイヤーの B・N を押さえてボールを転がす）
 &zip_mouse_gesture {
     stroke-size = <50>; // 1ストロークと判定する移動量
     enable-eager-mode;
@@ -194,8 +194,8 @@
             display-name = "マウス";
             bindings = <
 &mo FAST           &mo PRECISE   &kp LC(W)     &kp LC(LS(T)) &kp LC(T)                    &mo SCROLL       &kp LA(LEFT) &kp LA(RIGHT) &mo PRECISE  &mo FAST
-&kp LCTRL          &mkp MB3      &mkp MB2      &mkp MB1   &mouse_gesture                  &mouse_gesture   &mkp MB1     &mkp MB2      &mkp MB3     &kp RCTRL
-&kp LSHFT          &kp LC(X)     &kp LC(C)     &kp LC(V)  &kp LC(Z)                       &trans           &trans       &kp F5        &trans       &kp RSHFT
+&kp LCTRL          &trans        &mkp MB3      &mkp MB2   &mkp MB1                        &mkp MB1         &mkp MB2     &mkp MB3      &trans       &kp RCTRL
+&kp LSHFT          &kp LC(X)     &kp LC(C)     &kp LC(V)  &mouse_gesture                  &mouse_gesture   &trans       &kp F5        &trans       &kp RSHFT
 &trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans        &trans       &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
