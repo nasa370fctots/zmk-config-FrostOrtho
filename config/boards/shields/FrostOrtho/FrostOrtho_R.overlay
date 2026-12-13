@@ -38,8 +38,8 @@
     // MOUSEレイヤーで &trans 以外が割り当てられたキーと修飾キーでは AML から離脱しない
     temp-layer-enabled;
     temp-layer = <6>;
-    temp-layer-activation-delay-ms = <400>; // キー入力後400ms以内はAMLに切り替わらない
-    temp-layer-deactivation-delay-ms = <65535>; // タイムアウト時間（最大65535ms）
+    temp-layer-activation-delay-ms = <300>; // キー入力後300ms以内はAMLに切り替わらない（打っている最中に手が触れても入らない）
+    temp-layer-deactivation-delay-ms = <800>; // ボールが止まってから800msで Base に戻る（使いながら調整）
 };
 
 // 縦スクロール（レイヤー5）
@@ -52,34 +52,40 @@
     scale-divisor = <3>;
     x-invert; // スクロール方向調整
     y-invert;
-    axis-snap-mode = <AXIS_SNAP_MODE_Y>; // 縦方向のみ
-    axis-snap-threshold = <65535>; // 横方向へのロック解除をしない
+    axis-snap-mode = <AXIS_SNAP_MODE_Y>; // 基本は縦に固定
+    axis-snap-threshold = <100>; // 横にはっきり転がしたときだけ固定を外す
 };
 
 / {
-    // 横スクロール（レイヤー7）
-    hscroll_runtime_input_processor: hscroll_runtime_input_processor {
+    // 精密（レイヤー8を押さえている間、カーソル移動量をさらに1/2倍）
+    precise_runtime_input_processor: precise_runtime_input_processor {
         compatible = "zmk,input-processor-runtime";
-        processor-label = "hscroll";
+        processor-label = "precise";
         type = <INPUT_EV_REL>;
         x-codes = <INPUT_REL_X>;
         y-codes = <INPUT_REL_Y>;
-        xy-to-scroll-enabled;
-        active-layers = <BIT(7)>;
-        scale-multiplier = <2>; // スクロール量2/3倍
-        scale-divisor = <3>;
-        rotation-degrees = <0>;
+        active-layers = <BIT(8)>;
+        scale-multiplier = <1>;
+        scale-divisor = <2>;
         track-remainders;
-        axis-snap-mode = <AXIS_SNAP_MODE_X>; // 横方向のみ
-        axis-snap-threshold = <65535>; // 縦方向へのロック解除をしない
+        #input-processor-cells = <0>;
+    };
 
-        temp-layer-transparent-behavior = <&trans>;
-        temp-layer-kp-behavior = <&kp>;
-        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
-
+    // 高速（レイヤー9を押さえている間、カーソル移動量をさらに2倍）
+    fast_runtime_input_processor: fast_runtime_input_processor {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "fast";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        active-layers = <BIT(9)>;
+        scale-multiplier = <2>;
+        scale-divisor = <1>;
+        track-remainders;
         #input-processor-cells = <0>;
     };
 };
+
 
 / {
     trackball_listener: trackball_listener {
@@ -89,9 +95,10 @@
 
         input-processors = <
             &mouse_runtime_input_processor
+            &precise_runtime_input_processor
+            &fast_runtime_input_processor
             &zip_mouse_gesture // マウスジェスチャー（方向調整後に置くこと）
             &scroll_runtime_input_processor
-            &hscroll_runtime_input_processor
         >;
     };
 };
