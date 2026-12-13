@@ -188,7 +188,7 @@
         mouse_layer {
             display-name = "マウス";
             bindings = <
-&trans             &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &trans           &mkp MB1     &mkp MB2      &mkp MB3     &mo FAST
+&trans             &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &kp LG(TAB)      &mkp MB1     &mkp MB2      &mkp MB3     &mo FAST
 &kp LCTRL          &trans        &trans        &mouse_gesture &trans                      &trans           &mouse_gesture &trans     &mo PRECISE  &mo SCROLL
 &kp LSHFT          &kp LC(X)     &kp LC(C)     &kp LC(V)  &mo FAST                        &kp LC(R)        &kp LA(LEFT) &kp LA(RIGHT) &trans        &trans
 &kp LC(W)          &kp LC(LS(T)) &kp LC(T)     &trans     &trans       &mo PRECISE        &trans           &trans       &trans        &trans       &trans
