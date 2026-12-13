@@ -40,7 +40,7 @@
     temp-layer-enabled;
     temp-layer = <6>;
     temp-layer-activation-delay-ms = <300>; // キー入力後300ms以内はAMLに切り替わらない（打っている最中に手が触れても入らない）
-    temp-layer-deactivation-delay-ms = <800>; // ボールが止まってから800msで Base に戻る（使いながら調整）
+    temp-layer-deactivation-delay-ms = <5000>; // ボールが止まってから5秒で Base に戻る（0.8秒は早すぎた）。マウスのレイヤーに置いていないキーを押せば、その場で戻る
 };
 
 // 縦スクロール（レイヤー5）
