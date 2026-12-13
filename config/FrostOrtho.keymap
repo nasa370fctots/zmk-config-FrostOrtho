@@ -42,7 +42,7 @@
     quick-tap-ms = <150>; // 短く押した直後にもう一度押さえると、そのキーの連打になる（Del の連続削除など）
 };
 
-// マウスジェスチャー（マウスのレイヤーの B・H を押さえてボールを転がす）
+// マウスジェスチャー（マウスのレイヤーの F・J を押さえてボールを転がす）
 &zip_mouse_gesture {
     stroke-size = <50>; // 1ストロークと判定する移動量
     enable-eager-mode;
@@ -166,7 +166,7 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 5 スクロール（マウスのレイヤーで I を押さえている間。ボールがスクロールになる。キーは置かない）
+        // 5 スクロール（マウスのレイヤーで P を押さえている間。ボールがスクロールになる。キーは置かない）
         scroll_layer {
             display-name = "スクロール";
             bindings = <
@@ -183,10 +183,10 @@
         mouse_layer {
             display-name = "マウス";
             bindings = <
-&mo FAST           &mo PRECISE   &kp LC(W)     &kp LC(LS(T)) &kp LC(T)                    &trans           &trans       &mo SCROLL    &mo PRECISE  &mo FAST
-&kp LCTRL          &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &mouse_gesture   &mkp MB1     &mkp MB2      &mkp MB3     &kp RCTRL
-&kp LSHFT          &kp LC(X)     &kp LC(C)     &kp LC(V)  &mouse_gesture                  &kp F5           &kp LA(LEFT) &kp LA(RIGHT) &trans       &kp RSHFT
-&trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans        &trans       &trans
+&trans             &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &trans           &mkp MB1     &mkp MB2      &mkp MB3     &mo SCROLL
+&kp LCTRL          &trans        &trans        &mouse_gesture &trans                      &trans           &mouse_gesture &trans     &mo PRECISE  &mo FAST
+&kp LSHFT          &kp LC(X)     &kp LC(C)     &kp LC(V)  &trans                          &trans           &kp LC(R)    &kp LA(LEFT) &kp LA(RIGHT) &trans
+&kp LC(W)          &trans        &kp LC(LS(T)) &kp LC(T)  &mo FAST     &mo PRECISE        &trans           &trans       &trans        &trans       &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
