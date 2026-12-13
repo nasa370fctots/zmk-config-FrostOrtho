@@ -10,6 +10,8 @@ manifest:
       url-base: https://github.com/cormoran
     - name: imo00o
       url-base: https://github.com/imo00o
+    - name: zzeneg  # Raw HID（KeyGlance にレイヤーを知らせる）
+      url-base: https://github.com/zzeneg
     - name: kot149  # マウスジェスチャー
       url-base: https://github.com/kot149
   projects:
@@ -22,6 +24,9 @@ manifest:
       import: app/west.yml
     - name: zmk-driver-paw3222
       remote: sekigon-gonnoc
+      revision: main
+    - name: zmk-raw-hid
+      remote: zzeneg
       revision: main
     - name: zmk-mouse-gesture
       remote: kot149

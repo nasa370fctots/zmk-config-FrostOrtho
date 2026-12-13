@@ -1,0 +1,4 @@
+config KEYGLANCE_LAYER_REPORT
+    bool "Report the active layers to the host over Raw HID (for KeyGlance)"
+    depends on RAW_HID
+    default y
