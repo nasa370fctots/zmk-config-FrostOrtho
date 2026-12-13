@@ -116,7 +116,7 @@
             bindings = <
 &kp Q              &kp W         &kp E         &kp R      &kp T                           &kp Y            &kp U       &kp I        &kp O         &kp P
 &kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &kp MINUS
-&mt LSHFT Z        &kp X         &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &kp PERIOD    &kp SLASH
+&mt LSHFT Z        &mt LCTRL X   &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &mt RCTRL PERIOD &mt RSHFT SLASH
 &lt MACRO TAB       &kp LGUI      &kp LALT      &lt NUM LANG2 &lt NAV LANG1 &kp BSPC      &kp SPACE        &lt SYM ENTER &lt NUM DEL  &kp ESC       &mo MACRO
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
@@ -150,7 +150,7 @@
         nav_layer {
             display-name = "移動";
             bindings = <
-&kp ESC            &kp LC(Z)     &trans        &kp LC(Y)  &kp LC(C)                       &kp LG(TAB)      &kp PG_UP    &kp UP      &kp PG_DN     &kp LG(LS(S))
+&kp ESC            &kp LC(Z)     &kp LC(S)     &kp LC(Y)  &kp LC(C)                       &kp LG(TAB)      &kp PG_UP    &kp UP      &kp PG_DN     &kp LG(LS(S))
 &kp LGUI           &kp LALT      &kp LCTRL     &kp LSHFT  &kp LC(V)                       &kp HOME         &kp LEFT     &kp DOWN    &kp RIGHT     &kp END
 &trans             &trans        &trans        &trans     &kp LC(X)                       &trans           &kp LG(LEFT) &kp LG(UP)  &kp LG(DOWN)  &kp LG(RIGHT)
 &trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans      &trans        &kp LG(L)
