@@ -25,7 +25,7 @@
 #define MACRO   7
 #define PRECISE 8
 #define FAST    9
-
+// 長押しで Ctrl・Shift（Z＝Shift、X＝Ctrl、.＝Ctrl、/＝Shift。左右対称）
 // 長押しで Ctrl・Shift（A・Z・-・/）
 // 打っている最中（直前のキーから 150ms 以内）は長押しとみなさず、文字として出す
 &mt {
@@ -117,7 +117,7 @@
 &kp Q              &kp W         &kp E         &kp R      &kp T                           &kp Y            &kp U       &kp I        &kp O         &kp P
 &kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &kp MINUS
 &mt LSHFT Z        &mt LCTRL X   &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &mt RCTRL PERIOD &mt RSHFT SLASH
-&lt MACRO TAB       &kp LGUI      &kp LALT      &lt NUM LANG2 &lt NAV LANG1 &kp SPACE     &kp BSPC         &lt SYM ENTER &lt NUM DEL  &kp ESC       &mo MACRO
+&lt MACRO TAB       &kp LGUI      &kp LALT      &lt NUM LANG2 &lt NAV SPACE &kp LANG1     &kp BSPC         &lt SYM ENTER &lt NUM DEL  &kp ESC       &mo MACRO
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -191,7 +191,7 @@
 &trans             &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &kp LG(TAB)      &mkp MB1     &mkp MB2      &mkp MB3     &mo FAST
 &kp LCTRL          &trans        &trans        &mouse_gesture &mo PRECISE                 &trans           &mouse_gesture &trans     &mo PRECISE  &mo SCROLL
 &kp LSHFT          &kp LC(X)     &kp LC(C)     &kp LC(V)  &mo FAST                        &kp LC(R)        &kp LA(LEFT) &kp LA(RIGHT) &trans        &trans
-&kp LC(W)          &kp LC(LS(T)) &kp LC(T)     &trans     &trans       &mo SCROLL         &trans           &trans       &trans        &trans       &trans
+&kp LC(W)          &kp LC(LS(T)) &kp LC(T)     &trans     &kp SPACE    &mo SCROLL         &trans           &trans       &trans        &trans       &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
