@@ -154,14 +154,14 @@
         };
 
         // 4 無線（R + T のコンボを押さえている間）
-        // N は DYA Studio・ZMK Studio で設定を変えるときの鍵開け
+        // Y〜P＝接続1〜5、Enter の位置＝USB⇄無線、右下の角＝接続を消す、Q＝DYA Studio・ZMK Studio で設定を変えるときの鍵開け
         bt_layer {
             display-name = "無線";
             bindings = <
-&trans             &trans        &trans        &trans     &trans                          &bt BT_SEL 0     &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3  &bt BT_SEL 4
-&trans             &trans        &trans        &trans     &trans                          &out OUT_TOG     &trans       &trans       &trans        &bt BT_CLR
-&trans             &trans        &trans        &trans     &trans                          &studio_unlock   &trans       &trans       &trans        &trans
-&trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans       &trans        &trans
+&studio_unlock     &trans        &trans        &trans     &trans                          &bt BT_SEL 0     &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3  &bt BT_SEL 4
+&trans             &trans        &trans        &trans     &trans                          &trans           &trans       &trans       &trans        &trans
+&trans             &trans        &trans        &trans     &trans                          &trans           &trans       &trans       &trans        &trans
+&trans             &trans        &trans        &trans     &trans       &trans             &out OUT_TOG     &trans       &trans       &trans        &bt BT_CLR
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
