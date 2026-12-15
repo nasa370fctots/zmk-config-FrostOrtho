@@ -2,9 +2,10 @@
 // パソコン側は JIS 配列の前提。記号は JIS で出る文字に合わせてキーコードを選んでいる。
 //
 // レイヤー
-//   0 Base / 1 記号 / 2 数字 / 3 移動 / 4 無線 / 5 スクロール / 6 マウス（オートマウス）
+//   0 Base / 1 記号 / 2 数字 / 3 移動 / 4 マウス（オートマウス） / 5 スクロール / 6 無線
 //   7 マクロ / 8 精密 / 9 高速
-// 5・6・8・9 の番号は FrostOrtho_R.overlay のトラックボール設定と対応している。
+// 4・5・8・9 の番号は FrostOrtho_R.overlay のトラックボール設定と対応している。
+// 番号は KeyDraft の並び（移動の隣にマウス）と同じにする。KeyGlance は本体から届く番号でレイヤーを表示するため。
 
 #include <input/processors.dtsi>
 #include <behaviors/runtime-sensor-rotate.dtsi>
@@ -19,9 +20,9 @@
 #define SYM     1
 #define NUM     2
 #define NAV     3
-#define BT      4
+#define MOUSE   4
 #define SCROLL  5
-#define MOUSE   6
+#define BT      6
 #define MACRO   7
 #define PRECISE 8
 #define FAST    9
@@ -118,18 +119,6 @@
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31 32 33 34 35>; // 左手のキー（親指も含む）
         };
-        // マウスのレイヤーの左の親指の右端（Base の かな の位置）。押さえればスクロール、短く押せば かな
-        // hold-while-undecided：押した瞬間からスクロールにして、ボールをすぐ転がしても カーソルが動かないようにする。短く離したら かな を出す
-        // かな を出してもマウスのレイヤーには残るが、次に打つ文字（マウスのレイヤーで空いているキー）でいつもどおり抜ける
-        lt_scroll: lt_scroll {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "hold-preferred";
-            tapping-term-ms = <200>;
-            quick-tap-ms = <0>;
-            hold-while-undecided;
-            bindings = <&mo>, <&kp>;
-        };
     };
 
     keymap {
@@ -183,20 +172,20 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 4 無線（R + T のコンボを押さえている間）
-        // Y〜P＝接続1〜5、Enter の位置＝USB⇄無線、右下の角＝接続を消す、Q＝DYA Studio・ZMK Studio で設定を変えるときの鍵開け
-        bt_layer {
-            display-name = "無線";
+        // 4 マウス（ボールを動かすと自動で入る）
+        // &trans 以外のキーは押しても抜けない。&trans のキー（文字など）を押すと、その場で抜けてその文字が出る
+        mouse_layer {
+            display-name = "マウス";
             bindings = <
-&studio_unlock     &trans        &trans        &trans     &trans                          &bt BT_SEL 0     &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3  &bt BT_SEL 4
-&trans             &trans        &trans        &trans     &trans                          &trans           &trans       &trans       &trans        &trans
-&trans             &trans        &trans        &trans     &trans                          &trans           &trans       &trans       &trans        &trans
-&trans             &trans        &trans        &trans     &trans       &trans             &out OUT_TOG     &trans       &trans       &trans        &bt BT_CLR
+&trans             &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &kp LG(TAB)      &mkp MB1     &mkp MB2      &mkp MB3     &mo FAST
+&kp LC(X)          &kp LC(C)     &kp LC(V)     &mouse_gesture &mo PRECISE                 &trans           &mouse_gesture &trans     &mo PRECISE  &mo SCROLL
+&kp LSHFT          &kp LCTRL     &kp LALT      &trans     &mo FAST                        &kp LC(R)        &kp LA(LEFT) &kp LA(RIGHT) &trans        &trans
+&trans             &trans         &trans         &trans     &kp SPACE    &trans       &trans           &trans       &trans        &trans       &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 5 スクロール（マウスのレイヤーで ; の右か、左の親指の右端を押さえている間。ボールがスクロールになる。キーは置かない）
+        // 5 スクロール（マウスのレイヤーで ; の右を押さえている間。ボールがスクロールになる。キーは置かない）
         scroll_layer {
             display-name = "スクロール";
             bindings = <
@@ -208,15 +197,15 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 6 マウス（ボールを動かすと自動で入る）
-        // &trans 以外のキーは押しても抜けない。&trans のキー（文字など）を押すと、その場で抜けてその文字が出る
-        mouse_layer {
-            display-name = "マウス";
+        // 6 無線（R + T のコンボを押さえている間）
+        // Y〜P＝接続1〜5、Enter の位置＝USB⇄無線、右下の角＝接続を消す、Q＝DYA Studio・ZMK Studio で設定を変えるときの鍵開け
+        bt_layer {
+            display-name = "無線";
             bindings = <
-&trans             &mkp MB3      &mkp MB2      &mkp MB1   &trans                          &kp LG(TAB)      &mkp MB1     &mkp MB2      &mkp MB3     &mo FAST
-&kp LC(X)          &kp LC(C)     &kp LC(V)     &mouse_gesture &mo PRECISE                 &trans           &mouse_gesture &trans     &mo PRECISE  &mo SCROLL
-&kp LSHFT          &kp LCTRL     &kp LALT      &trans     &mo FAST                        &kp LC(R)        &kp LA(LEFT) &kp LA(RIGHT) &trans        &trans
-&trans             &trans         &trans         &trans     &kp SPACE    &lt_scroll SCROLL LANG1 &trans           &trans       &trans        &trans       &trans
+&studio_unlock     &trans        &trans        &trans     &trans                          &bt BT_SEL 0     &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3  &bt BT_SEL 4
+&trans             &trans        &trans        &trans     &trans                          &trans           &trans       &trans       &trans        &trans
+&trans             &trans        &trans        &trans     &trans                          &trans           &trans       &trans       &trans        &trans
+&trans             &trans        &trans        &trans     &trans       &trans             &out OUT_TOG     &trans       &trans       &trans        &bt BT_CLR
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };

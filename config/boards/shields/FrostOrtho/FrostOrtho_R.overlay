@@ -38,7 +38,7 @@
     // AML（自動マウスレイヤー）
     // MOUSEレイヤーで &trans 以外が割り当てられたキーと修飾キーでは AML から離脱しない
     temp-layer-enabled;
-    temp-layer = <6>;
+    temp-layer = <4>; // マウスのレイヤー（KeyDraft の並びに合わせて、移動の隣の 4 番）
     temp-layer-activation-delay-ms = <300>; // キー入力後300ms以内はAMLに切り替わらない（打っている最中に手が触れても入らない）
     temp-layer-deactivation-delay-ms = <5000>; // ボールが止まってから5秒で Base に戻る（0.8秒は早すぎた）。マウスのレイヤーに置いていないキーを押せば、その場で戻る
 };
