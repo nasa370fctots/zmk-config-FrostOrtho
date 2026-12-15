@@ -129,9 +129,9 @@
             display-name = "Base";
             bindings = <
 &kp Q              &kp W         &kp E         &kp R      &kp T                           &kp Y            &kp U       &kp I        &kp O         &kp P
-&kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &kp MINUS
+&kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &kp BSPC
 &mt LSHFT Z        &mt LCTRL X   &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &mt_left RCTRL PERIOD &mt_left RSHFT SLASH
-&lt MACRO TAB       &kp LGUI      &kp LALT      &lt NUM LANG2 &kp SPACE     &lt NAV LANG1 &lt SYM ENTER    &kp BSPC      &lt NUM DEL  &kp ESC       &mo MACRO
+&lt MACRO TAB       &kp LGUI      &kp LALT      &lt NUM LANG2 &kp SPACE     &lt NAV LANG1 &lt SYM ENTER    &kp MINUS     &lt NUM DEL  &kp ESC       &mo MACRO
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
