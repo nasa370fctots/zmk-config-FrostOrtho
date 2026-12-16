@@ -36,12 +36,12 @@
     quick-tap-ms = <0>;
     require-prior-idle-ms = <150>;
 };
-// 長押しでレイヤー（左：Esc＝マクロ、英数＝数字、Tab＝移動。右：かな＝記号、Enter＝Fキー）
-// 記号は文字の直後にすぐ使うので、かなの長押しは「直前のキーから少しの間は長押しにしない」設定を付けない
+// 長押しでレイヤー（左：Esc＝マクロ、Tab＝移動。右：Enter＝Fキー）
 &lt {
     flavor = "balanced";
     tapping-term-ms = <200>;
-    quick-tap-ms = <150>; // 短く押した直後にもう一度押さえると、そのキーの連打になる（Del の連続削除など）
+    quick-tap-ms = <150>; // 短く押した直後にもう一度押さえると、そのキーの連打になる
+    retro-tap; // ゆっくり長めに押しても、ほかのキーを押さずに離したら、ふつうに打ったことにする（Enter が出ない、を防ぐ）
 };
 
 // マウスジェスチャー（マウスのレイヤーの J を押さえてボールを転がす）
@@ -69,13 +69,34 @@
 };
 
 / {
-    // 無線のコンボは Base だけ
+    // コンボはどれも Base だけ（移動のレイヤーでは K・L が ↓ →。矢印を続けて押してもコンボにならないように）
     combos {
         compatible = "zmk,combos";
 
         wireless {
             key-positions = <3 4>;   // R + T（押さえている間だけ無線のレイヤー）
             bindings = <&mo BT>;
+            layers = <BASE>;
+        };
+
+        // 英数・かな：親指の長押しでは反応が遅く、ゆっくり押すと切り替わらなかったので、同時押しにする
+        // 打っている最中（直前のキーから 150ms 以内）は効かない。「df」「jk」と続けて打っても化けない
+        eisu {
+            key-positions = <12 13>; // D + F
+            bindings = <&kp LANG2>;
+            layers = <BASE>;
+            require-prior-idle-ms = <150>;
+        };
+        kana {
+            key-positions = <16 17>; // J + K
+            bindings = <&kp LANG1>;
+            layers = <BASE>;
+            require-prior-idle-ms = <150>;
+        };
+        // Bksp：K + L。打ち間違いの直後に押すので、打った直後でも効くようにする
+        bksp {
+            key-positions = <17 18>; // K + L
+            bindings = <&kp BSPC>;
             layers = <BASE>;
         };
     };
@@ -127,12 +148,12 @@
 &kp Q              &kp W         &kp E         &kp R      &kp T                           &kp Y            &kp U       &kp I        &kp O         &kp P
 &kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &kp MINUS
 &mt LSHFT Z        &mt LCTRL X   &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &mt_left RCTRL PERIOD &mt_left RSHFT SLASH
-&lt MACRO ESC       &kp LGUI      &kp LALT      &kp SPACE  &lt NUM LANG2 &lt NAV TAB   &lt SYM LANG1    &lt FKEY ENTER &kp LALT  &kp DEL       &kp BSPC
+&lt MACRO ESC       &kp LGUI      &kp LALT      &mo NUM    &kp SPACE    &lt NAV TAB   &lt FKEY ENTER   &mo SYM      &kp LALT     &kp DEL       &kp BSPC
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 1 記号（かなの長押し。右の親指で押さえ、よく使う記号は左手）
+        // 1 記号（右の親指の enter の右隣を押している間。右の親指で押さえ、よく使う記号は左手）
         // 左手：中指と人差し指にかっこの縦3段（[ ] ／ ( ) ／ { }）、内側の列 ! ? &、薬指 ' " `、小指 @ # $
         // 右手：上の段 演算 + = * % と Bksp、ホームの段 線の仲間 - _ ~ | \、下の段 ; : < > ^
         symbol_layer {
@@ -146,14 +167,14 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 2 数字（英数の長押し。左の親指で押さえ、右手のテンキーで打つ）
-        // 右手：, 7 8 9 Bksp ／ . 4 5 6 ／ 0 1 2 3。左手（小指・薬指は使わない）：ホームの段 + - =、その下 * / %
+        // 2 数字（左の親指の Space の左隣を押している間。右手のテンキーで打つ）
+        // 右手：, 7 8 9 Bksp ／ . 4 5 6 ／ 0 1 2 3。左手：ホームの段 S + D - F =、その下 X * C / V %
         number_layer {
             display-name = "数字";
             bindings = <
 &trans             &trans        &trans        &trans     &trans                          &kp COMMA        &kp N7      &kp N8       &kp N9        &kp BSPC
-&trans             &trans        &kp LS(SEMI)  &kp MINUS  &kp LS(MINUS)                   &kp PERIOD       &kp N4      &kp N5       &kp N6        &trans
-&trans             &trans        &kp LS(SQT)   &kp SLASH  &kp LS(N5)                      &kp N0           &kp N1      &kp N2       &kp N3        &trans
+&trans             &kp LS(SEMI)  &kp MINUS     &kp LS(MINUS) &trans                       &kp PERIOD       &kp N4      &kp N5       &kp N6        &trans
+&trans             &kp LS(SQT)   &kp SLASH     &kp LS(N5)  &trans                          &kp N0           &kp N1      &kp N2       &kp N3        &trans
 &trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans      &trans       &trans        &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
