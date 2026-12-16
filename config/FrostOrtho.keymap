@@ -99,6 +99,20 @@
             bindings = <&kp BSPC>;
             layers = <BASE>;
         };
+        // 変換候補の送り：Space で変換したあと、下の段の同時押しで候補を前後に送る（左で戻す、右で進める）
+        // 「I am,」のような打ち方で化けないよう、打った直後（100ms 以内）は効かない。変換してすぐ送れるよう英数・かなより短くする
+        prev_candidate {
+            key-positions = <21 22>; // X + C
+            bindings = <&kp LS(TAB)>;
+            layers = <BASE>;
+            require-prior-idle-ms = <100>;
+        };
+        next_candidate {
+            key-positions = <26 27>; // M + ,
+            bindings = <&kp TAB>;
+            layers = <BASE>;
+            require-prior-idle-ms = <100>;
+        };
     };
 
     behaviors {
