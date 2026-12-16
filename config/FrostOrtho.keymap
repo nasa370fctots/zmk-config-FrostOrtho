@@ -93,42 +93,11 @@
             layers = <BASE>;
             require-prior-idle-ms = <150>;
         };
-        // Bksp：K + L。打ち間違いの直後に押すので、打った直後でも効くようにする
-        bksp {
-            key-positions = <17 18>; // K + L
-            bindings = <&kp BSPC>;
-            layers = <BASE>;
-        };
-        // 変換候補の送り：Space で変換したあと、下の段の同時押しで候補を前後に送る（左で戻す、右で進める）
-        // 「I am,」のような打ち方で化けないよう、打った直後（100ms 以内）は効かない。変換してすぐ送れるよう英数・かなより短くする
-        prev_candidate {
-            key-positions = <22 23>; // C + V（次の候補 M + , と左右対称）
-            bindings = <&kp LS(TAB)>;
-            layers = <BASE>;
-            require-prior-idle-ms = <100>;
-        };
-        next_candidate {
-            key-positions = <26 27>; // M + ,
-            bindings = <&kp TAB>;
-            layers = <BASE>;
-            require-prior-idle-ms = <100>;
-        };
-        // ふつうのキーボードに近い並び：左上 Tab、右上 Bksp、右手のホームの段の右端 Enter
+        // Tab：Q + W（ふつうのキーボードの Tab に近い。qw はローマ字にも英語にも出ない）
         tab {
-            key-positions = <0 1>; // Q + W（qw はローマ字にも英語にも出ない）
+            key-positions = <0 1>;
             bindings = <&kp TAB>;
             layers = <BASE>;
-        };
-        bksp_top {
-            key-positions = <8 9>; // O + P（K + L と同じ Bksp）
-            bindings = <&kp BSPC>;
-            layers = <BASE>;
-        };
-        enter {
-            key-positions = <18 19>; // L + ー
-            bindings = <&kp ENTER>;
-            layers = <BASE>;
-            require-prior-idle-ms = <150>; // 誤って送信しないよう、打った直後は効かない
         };
     };
 
@@ -224,13 +193,13 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 4 移動（Tab の長押し）
+        // 4 移動（左の親指の Space の右隣を押している間）。右上は Bksp（数字のレイヤーと同じ位置。続けて何文字も消す）
         nav_layer {
             display-name = "移動";
             bindings = <
-&kp ESC            &kp LC(Z)     &kp LC(S)     &kp LC(Y)  &kp LC(X)                       &kp LG(TAB)      &kp PG_UP    &kp UP      &kp PG_DN     &kp LG(LS(S))
+&kp ESC            &kp LC(Z)     &kp LC(S)     &kp LC(Y)  &kp LC(X)                       &kp LG(TAB)      &kp PG_UP    &kp UP      &kp PG_DN     &kp BSPC
 &kp LGUI           &kp LALT      &kp LCTRL     &kp LSHFT  &kp LC(C)                       &kp HOME         &kp LEFT     &kp DOWN    &kp RIGHT     &kp END
-&trans             &trans        &trans        &trans     &kp LC(V)                       &trans           &kp LG(LEFT) &kp LG(UP)  &kp LG(DOWN)  &kp LG(RIGHT)
+&trans             &trans        &trans        &trans     &kp LC(V)                       &kp LG(LS(S))     &kp LG(LEFT) &kp LG(UP)  &kp LG(DOWN)  &kp LG(RIGHT)
 &trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans      &trans        &kp LG(L)
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
