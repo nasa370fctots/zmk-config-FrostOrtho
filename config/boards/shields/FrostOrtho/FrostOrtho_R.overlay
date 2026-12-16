@@ -38,17 +38,17 @@
     // AML（自動マウスレイヤー）
     // MOUSEレイヤーで &trans 以外が割り当てられたキーと修飾キーでは AML から離脱しない
     temp-layer-enabled;
-    temp-layer = <4>; // マウスのレイヤー（KeyDraft の並びに合わせて、移動の隣の 4 番）
+    temp-layer = <5>; // マウスのレイヤー（KeyDraft の並びに合わせて、移動の隣の 5 番）
     temp-layer-activation-delay-ms = <300>; // キー入力後300ms以内はAMLに切り替わらない（打っている最中に手が触れても入らない）
     temp-layer-deactivation-delay-ms = <5000>; // ボールが止まってから5秒で Base に戻る（0.8秒は早すぎた）。マウスのレイヤーに置いていないキーを押せば、その場で戻る
 };
 
-// 縦スクロール（レイヤー5）
+// 縦スクロール（レイヤー6）
 &scroll_runtime_input_processor {
     x-codes = <INPUT_REL_X>; // トラックボールのXYを受けてスクロールに変換する
     y-codes = <INPUT_REL_Y>;
     xy-to-scroll-enabled;
-    active-layers = <BIT(5)>;
+    active-layers = <BIT(6)>;
     scale-multiplier = <1>; // スクロール量1/2倍（2/3倍は少し速かった）
     scale-divisor = <2>;
     track-remainders; // 端数を持ち越して、ゆっくり転がしたときも止まらずに少しずつ進む
@@ -59,28 +59,28 @@
 };
 
 / {
-    // 精密（レイヤー8を押さえている間、カーソル移動量をさらに7/18倍 → 実質250。ふだんの速さを変えても精密は変えないよう合わせる）
+    // 精密（レイヤー9を押さえている間、カーソル移動量をさらに7/18倍 → 実質250。ふだんの速さを変えても精密は変えないよう合わせる）
     precise_runtime_input_processor: precise_runtime_input_processor {
         compatible = "zmk,input-processor-runtime";
         processor-label = "precise";
         type = <INPUT_EV_REL>;
         x-codes = <INPUT_REL_X>;
         y-codes = <INPUT_REL_Y>;
-        active-layers = <BIT(8)>;
+        active-layers = <BIT(9)>;
         scale-multiplier = <7>;
         scale-divisor = <18>;
         track-remainders;
         #input-processor-cells = <0>;
     };
 
-    // 高速（レイヤー9を押さえている間、カーソル移動量をさらに7/3倍 → 実質1500。ふだんの速さを変えても高速は変えないよう合わせる）
+    // 高速（レイヤー10を押さえている間、カーソル移動量をさらに7/3倍 → 実質1500。ふだんの速さを変えても高速は変えないよう合わせる）
     fast_runtime_input_processor: fast_runtime_input_processor {
         compatible = "zmk,input-processor-runtime";
         processor-label = "fast";
         type = <INPUT_EV_REL>;
         x-codes = <INPUT_REL_X>;
         y-codes = <INPUT_REL_Y>;
-        active-layers = <BIT(9)>;
+        active-layers = <BIT(10)>;
         scale-multiplier = <7>;
         scale-divisor = <3>;
         track-remainders;
