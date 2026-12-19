@@ -114,10 +114,11 @@
             layers = <BASE MOUSE>;
             require-prior-idle-ms = <150>;
         };
-        // H + J を押さえている間は、ボールでスクロール（どのレイヤーでも効く）
+        // H + J を押さえている間は、ボールでスクロール（どのレイヤーでも効く）。打っている最中は効かない
         scroll {
             key-positions = <15 16>;
             bindings = <&mo SCROLL>;
+            require-prior-idle-ms = <150>;
         };
     };
 
