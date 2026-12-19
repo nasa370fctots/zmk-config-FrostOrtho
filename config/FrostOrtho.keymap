@@ -1,4 +1,4 @@
-// FrostOrtho 自分用キーマップ（KeyDraft の drafts/FrostOrtho 自分用（案C）.keydraft.json を書き直したもの）
+// FrostOrtho 自分用キーマップ（KeyDraft の drafts/FrostOrtho 自分用（案D）.keydraft.json を書き直したもの）
 // パソコン側は JIS 配列の前提。記号は JIS で出る文字に合わせてキーコードを選んでいる。
 //
 // レイヤー
@@ -36,7 +36,7 @@
     quick-tap-ms = <0>;
     require-prior-idle-ms = <150>;
 };
-// 長押しでレイヤー（Q＝数字、P＝Fキー、右下の角 Esc＝マクロ。親指：英数／かな＝移動、Enter＝記号）
+// 長押しでレイヤー（Q＝数字、P＝Fキー、右下の角 Esc＝マクロ。親指：Space＝移動、Enter＝記号）
 // Q・P は薬指・小指で押さえるので、レイヤーの中身は反対の手（と、その手の親指）に置く
 // Q・P は文字の直後にもすぐ使えるよう「直前に打っていたら効かない」設定は付けない（balanced なので、押さえている間にほかのキーを押して離したときだけ長押し）
 &lt {
@@ -79,12 +79,20 @@
             key-positions = <3 4>;   // R + T（押さえている間だけ無線のレイヤー）
             bindings = <&mo BT>;
             layers = <BASE>;
+            require-prior-idle-ms = <150>; // 打っている最中（直前のキーから 150ms 以内）は効かない
         };
-        // Q + W = Space（右手がボールにあるときも、左手だけで Space を打てるように）
-        space {
+        // Q + W = Esc、W + E = Space（Base だけ。打っている最中は効かない）
+        esc {
             key-positions = <0 1>;
+            bindings = <&kp ESC>;
+            layers = <BASE>;
+            require-prior-idle-ms = <150>;
+        };
+        space {
+            key-positions = <1 2>;
             bindings = <&kp SPACE>;
-            layers = <BASE MOUSE>;
+            layers = <BASE>;
+            require-prior-idle-ms = <150>;
         };
         // A + S = Tab。打っている最中（直前のキーから 150ms 以内）は効かない（「ます」「as」で化けないように）
         tab {
@@ -109,13 +117,13 @@
     };
 
     behaviors {
-        // 左の親指のいちばん内側：1回で英数、2回続けてかな、長押しで移動
+        // 左の親指のいちばん内側：1回で英数、2回続けてかな（長押しの 移動 は Space へ移した）
         // 1回だけのときは、2回目が来ないか 0.2 秒待ってから英数を出す
         td_eisu_kana: td_eisu_kana {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&lt NAV LANG2>, <&kp LANG1>;
+            bindings = <&kp LANG2>, <&kp LANG1>;
         };
 
         // Keymap Editor 用
@@ -165,7 +173,7 @@
 &lt NUM Q          &kp W         &kp E         &kp R      &kp T                           &kp Y            &kp U       &kp I        &kp O         &lt FKEY P
 &kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &mkp MB1
 &mt LSHFT Z        &mt LCTRL X   &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &mt_left RCTRL PERIOD &mt_left RSHFT SLASH
-&kp TAB            &kp LGUI      &kp LALT      &kp BSPC   &kp SPACE  &td_eisu_kana    &lt SYM ENTER    &kp MINUS    &kp LALT     &kp DEL       &lt MACRO ESC
+&kp TAB            &kp LGUI      &kp LALT      &kp BSPC   &lt NAV SPACE &td_eisu_kana    &lt SYM ENTER    &kp MINUS    &kp LALT     &kp DEL       &lt MACRO ESC
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -212,7 +220,7 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 4 移動（英数／かなの長押し）。右上は Bksp（数字のレイヤーと同じ位置。続けて何文字も消す）
+        // 4 移動（Space の長押し）。右上は Bksp（数字のレイヤーと同じ位置。続けて何文字も消す）
         nav_layer {
             display-name = "移動";
             bindings = <
