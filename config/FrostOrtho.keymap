@@ -1,4 +1,4 @@
-// FrostOrtho 自分用キーマップ（KeyDraft の drafts/frostortho-mine.keydraft.json を書き直したもの）
+// FrostOrtho 自分用キーマップ（KeyDraft の drafts/FrostOrtho 自分用（案C）.keydraft.json を書き直したもの）
 // パソコン側は JIS 配列の前提。記号は JIS で出る文字に合わせてキーコードを選んでいる。
 //
 // レイヤー
@@ -36,7 +36,7 @@
     quick-tap-ms = <0>;
     require-prior-idle-ms = <150>;
 };
-// 長押しでレイヤー（Q＝数字、P＝Fキー。親指：Esc＝マクロ、英数／かな＝移動、Enter＝記号）
+// 長押しでレイヤー（Q＝数字、P＝Fキー、右下の角 Esc＝マクロ。親指：英数／かな＝移動、Enter＝記号）
 // Q・P は薬指・小指で押さえるので、レイヤーの中身は反対の手（と、その手の親指）に置く
 // Q・P は文字の直後にもすぐ使えるよう「直前に打っていたら効かない」設定は付けない（balanced なので、押さえている間にほかのキーを押して離したときだけ長押し）
 &lt {
@@ -71,7 +71,7 @@
 };
 
 / {
-    // コンボはどれも Base だけ（移動のレイヤーでは K・L が ↓ →。矢印を続けて押してもコンボにならないように）
+    // コンボは Base とマウスのレイヤーだけ（数字のレイヤーの 4 5 6、移動のレイヤーの ↓ → を続けて打ってもコンボにならないように）
     combos {
         compatible = "zmk,combos";
 
@@ -80,7 +80,32 @@
             bindings = <&mo BT>;
             layers = <BASE>;
         };
-
+        // Q + W = Space（右手がボールにあるときも、左手だけで Space を打てるように）
+        space {
+            key-positions = <0 1>;
+            bindings = <&kp SPACE>;
+            layers = <BASE MOUSE>;
+        };
+        // A + S = Tab。打っている最中（直前のキーから 150ms 以内）は効かない（「ます」「as」で化けないように）
+        tab {
+            key-positions = <10 11>;
+            bindings = <&kp TAB>;
+            layers = <BASE MOUSE>;
+            require-prior-idle-ms = <150>;
+        };
+        // K + L = 右クリック、J + L = 中クリック（左クリックは L の右のキー）。打っている最中は効かない
+        right_click {
+            key-positions = <17 18>;
+            bindings = <&mkp MB2>;
+            layers = <BASE MOUSE>;
+            require-prior-idle-ms = <150>;
+        };
+        middle_click {
+            key-positions = <16 18>;
+            bindings = <&mkp MB3>;
+            layers = <BASE MOUSE>;
+            require-prior-idle-ms = <150>;
+        };
     };
 
     behaviors {
@@ -133,13 +158,14 @@
         compatible = "zmk,keymap";
 
         // 0 Base
+        // 左下の角 = Tab、右下の角 = Esc（長押し マクロ）、L の右 = 左クリック、右の親指の Enter の右 = -
         default_layer {
             display-name = "Base";
             bindings = <
 &lt NUM Q          &kp W         &kp E         &kp R      &kp T                           &kp Y            &kp U       &kp I        &kp O         &lt FKEY P
-&kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &kp MINUS
+&kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &mkp MB1
 &mt LSHFT Z        &mt LCTRL X   &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &mt_left RCTRL PERIOD &mt_left RSHFT SLASH
-&lt MACRO ESC       &kp LGUI      &kp LALT      &kp BSPC   &kp SPACE  &td_eisu_kana    &lt SYM ENTER    &kp TAB      &kp LALT     &kp DEL       &none
+&kp TAB            &kp LGUI      &kp LALT      &kp BSPC   &kp SPACE  &td_eisu_kana    &lt SYM ENTER    &kp MINUS    &kp LALT     &kp DEL       &lt MACRO ESC
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -236,7 +262,7 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 8 マクロ（左下の角 Esc の長押し。中身はこれから）
+        // 8 マクロ（右下の角 Esc の長押し。中身はこれから）
         macro_layer {
             display-name = "マクロ";
             bindings = <
