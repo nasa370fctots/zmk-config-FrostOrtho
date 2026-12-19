@@ -114,6 +114,11 @@
             layers = <BASE MOUSE>;
             require-prior-idle-ms = <150>;
         };
+        // H + J を押さえている間は、ボールでスクロール（どのレイヤーでも効く）
+        scroll {
+            key-positions = <15 16>;
+            bindings = <&mo SCROLL>;
+        };
     };
 
     behaviors {
@@ -221,10 +226,11 @@
         };
 
         // 4 移動（Space の長押し）。右上は Bksp（数字のレイヤーと同じ位置。続けて何文字も消す）
+        // 上の段：↑ の左は Shift+Tab（前の項目へ）、右は Shift（矢印と合わせて範囲を選ぶ）
         nav_layer {
             display-name = "移動";
             bindings = <
-&kp ESC            &kp LC(Z)     &kp LC(S)     &kp LC(Y)  &kp LC(X)                       &kp LG(TAB)      &kp PG_UP    &kp UP      &kp PG_DN     &kp BSPC
+&kp ESC            &kp LC(Z)     &kp LC(S)     &kp LC(Y)  &kp LC(X)                       &kp LG(TAB)      &kp LS(TAB)  &kp UP      &kp RSHFT     &kp BSPC
 &kp LGUI           &kp LALT      &kp LCTRL     &kp LSHFT  &kp LC(C)                       &kp HOME         &kp LEFT     &kp DOWN    &kp RIGHT     &kp END
 &trans             &trans        &trans        &trans     &kp LC(V)                       &kp LG(LS(S))     &kp LG(LEFT) &kp LG(UP)  &kp LG(DOWN)  &kp LG(RIGHT)
 &trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans      &trans        &kp LG(L)
