@@ -340,14 +340,14 @@
         // 右手（親指はボールの上）：
         //   上の段：タスクビュー・左クリック・右クリック・中クリック・再読み込み（人差し指が左、中指が右）
         //   真ん中の段：前のタブ・戻る・進む・次のタブ・左クリック（右端は Base と同じ左クリック）
-        //   下の段：タブを閉じる・開き直す・縮小・元の大きさ・拡大（JIS では Ctrl+; が拡大）
+        //   下の段：タブを閉じる・開き直す・新しいタブ｜縮小・拡大（JIS では Ctrl+; が拡大）
         // 戻る・進むは、マウスの戻る・進むボタン（ブラウザでもエクスプローラーでも効く）
         mouse_hold_layer {
             display-name = "マウス";
             bindings = <
 &kp ESC            &kp LC(Z)     &kp LC(S)     &kp LC(Y)  &kp LC(X)                       &kp LG(TAB)      &mkp MB1     &mkp MB2     &mkp MB3      &kp LC(R)
 &mouse_gesture     &mo FAST      &mo PRECISE   &mo SCROLL &kp LC(C)                       &kp LC(LS(TAB))  &mkp MB4     &mkp MB5     &kp LC(TAB)   &mkp MB1
-&kp LSHFT          &kp LCTRL     &kp F2        &kp LG(V)  &kp LC(V)                       &kp LC(W)        &kp LC(LS(T)) &kp LC(MINUS) &kp LC(N0) &kp LC(SEMI)
+&kp LSHFT          &kp LCTRL     &kp F2        &kp LG(V)  &kp LC(V)                       &kp LC(W)        &kp LC(LS(T)) &kp LC(T)    &kp LC(MINUS) &kp LC(SEMI)
 &trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans       &trans        &trans
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
