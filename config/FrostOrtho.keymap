@@ -96,23 +96,19 @@
             layers = <BASE>;
             require-prior-idle-ms = <150>;
         };
-        // A + S = Tab。打っている最中（直前のキーから 150ms 以内）は効かない（「ます」「as」で化けないように）
+        // D + F = Tab。打っている最中（直前のキーから 150ms 以内）は効かない
+        // F は長押しでスクロールだが、D と一緒に押したときはコンボが先に効く
         tab {
-            key-positions = <10 11>;
+            key-positions = <12 13>;
             bindings = <&kp TAB>;
             layers = <BASE AUTOMOUSE>;
             require-prior-idle-ms = <150>;
         };
-        // K + L = 右クリック、J + L = 中クリック（左クリックは L の右のキー）。打っている最中は効かない
+        // K + L = 右クリック（左クリックは L の右のキー）。打っている最中は効かない
+        // 中クリックはマウスのレイヤー（英数／かなの長押し）の O の位置
         right_click {
             key-positions = <17 18>;
             bindings = <&mkp MB2>;
-            layers = <BASE AUTOMOUSE>;
-            require-prior-idle-ms = <150>;
-        };
-        middle_click {
-            key-positions = <16 18>;
-            bindings = <&mkp MB3>;
             layers = <BASE AUTOMOUSE>;
             require-prior-idle-ms = <150>;
         };
