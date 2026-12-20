@@ -1,11 +1,11 @@
-// FrostOrtho 自分用キーマップ（KeyDraft の drafts/FrostOrtho 自分用（案D）.keydraft.json を書き直したもの）
+// FrostOrtho 自分用キーマップ（KeyDraft の「FrostOrtho 自分用（案E）」を書き直したもの）
 // パソコン側は JIS 配列の前提。記号は JIS で出る文字に合わせてキーコードを選んでいる。
 //
 // レイヤー
-//   0 Base / 1 記号 / 2 数字 / 3 Fキー / 4 移動 / 5 マウス（オートマウス） / 6 スクロール / 7 無線
-//   8 マクロ / 9 精密 / 10 高速
-// 5・6・9・10 の番号は FrostOrtho_R.overlay のトラックボール設定と対応している。
-// 番号は KeyDraft の並び（移動の隣にマウス）と同じにする。KeyGlance は本体から届く番号でレイヤーを表示するため。
+//   0 Base / 1 記号 / 2 数字 / 3 Fキー / 4 移動 / 5 オートマウス（今は切ってある） / 6 スクロール / 7 無線
+//   8 マクロ / 9 マウス（英数／かなを押さえている間） / 10 精密 / 11 高速
+// 5・6・10・11 の番号は FrostOrtho_R.overlay のトラックボール設定と対応している。
+// 番号は KeyDraft の並びと同じにする。KeyGlance は本体から届く番号でレイヤーを表示するため。
 
 #include <input/processors.dtsi>
 #include <behaviors/runtime-sensor-rotate.dtsi>
@@ -21,12 +21,13 @@
 #define NUM     2
 #define FKEY    3
 #define NAV     4
-#define MOUSE   5
+#define AUTOMOUSE 5
 #define SCROLL  6
 #define BT      7
 #define MACRO   8
-#define PRECISE 9
-#define FAST    10
+#define MOUSE   9
+#define PRECISE 10
+#define FAST    11
 // 長押しで Ctrl・Shift（Z＝Shift、X＝Ctrl、.＝Ctrl、/＝Shift。左右対称）
 // 長押しで Ctrl・Shift（A・Z・-・/）
 // 打っている最中（直前のキーから 150ms 以内）は長押しとみなさず、文字として出す
@@ -46,7 +47,7 @@
     retro-tap; // ゆっくり長めに押しても、ほかのキーを押さずに離したら、ふつうに打ったことにする（英数・かな・Tab・Enter が出ない、を防ぐ）
 };
 
-// マウスジェスチャー（マウスのレイヤーの J を押さえてボールを転がす）
+// マウスジェスチャー（マウスのレイヤーの A の位置〈オートマウスでは J〉を押さえてボールを転がす）
 &zip_mouse_gesture {
     stroke-size = <50>; // 1ストロークと判定する移動量
     enable-eager-mode;
@@ -71,7 +72,8 @@
 };
 
 / {
-    // コンボは Base とマウスのレイヤーだけ（数字のレイヤーの 4 5 6、移動のレイヤーの ↓ → を続けて打ってもコンボにならないように）
+    // コンボはほとんど Base（とオートマウス）だけ（数字のレイヤーの 4 5 6、移動のレイヤーの ↓ → を続けて打ってもコンボにならないように）
+    // O + P の Bksp だけは、どのレイヤーでも効く
     combos {
         compatible = "zmk,combos";
 
@@ -98,38 +100,55 @@
         tab {
             key-positions = <10 11>;
             bindings = <&kp TAB>;
-            layers = <BASE MOUSE>;
+            layers = <BASE AUTOMOUSE>;
             require-prior-idle-ms = <150>;
         };
         // K + L = 右クリック、J + L = 中クリック（左クリックは L の右のキー）。打っている最中は効かない
         right_click {
             key-positions = <17 18>;
             bindings = <&mkp MB2>;
-            layers = <BASE MOUSE>;
+            layers = <BASE AUTOMOUSE>;
             require-prior-idle-ms = <150>;
         };
         middle_click {
             key-positions = <16 18>;
             bindings = <&mkp MB3>;
-            layers = <BASE MOUSE>;
+            layers = <BASE AUTOMOUSE>;
             require-prior-idle-ms = <150>;
         };
-        // H + J を押さえている間は、ボールでスクロール（どのレイヤーでも効く）。打っている最中は効かない
-        scroll {
-            key-positions = <15 16>;
-            bindings = <&mo SCROLL>;
+        // O + P = Bksp（どのレイヤーでも効く。打っている最中は効かない）
+        // スクロールは、H + J のコンボをやめて、Base の F・H の長押しにした（下の lt_scroll）
+        bksp {
+            key-positions = <8 9>;
+            bindings = <&kp BSPC>;
             require-prior-idle-ms = <150>;
         };
     };
 
     behaviors {
-        // 左の親指のいちばん内側：1回で英数、2回続けてかな（長押しの 移動 は Space へ移した）
+        // 左の親指のいちばん内側：1回で英数、2回続けてかな、長押しでマウスのレイヤー（9）
         // 1回だけのときは、2回目が来ないか 0.2 秒待ってから英数を出す
         td_eisu_kana: td_eisu_kana {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&kp LANG2>, <&kp LANG1>;
+            bindings = <&lt MOUSE LANG2>, <&kp LANG1>;
+        };
+
+        // F・H の長押し：押さえている間、ボールでスクロール（Base だけ。H は右手だけで操作したいとき用）
+        // 押した瞬間からスクロールのレイヤーに入る（hold-while-undecided）。すぐ離せば F・H の字になる
+        // 打っている最中（直前のキーから 150ms 以内）は、必ず字になる
+        // tap-preferred：押さえている間にほかのキーを押しても長押しにはしない（「ふ」「shi」を速く打っても化けない）
+        // retro-tap は付けない（スクロールして離したときに字が出ないように）
+        lt_scroll: lt_scroll {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+            require-prior-idle-ms = <150>;
+            hold-while-undecided;
+            bindings = <&mo>, <&kp>;
         };
 
         // Keymap Editor 用
@@ -173,11 +192,12 @@
 
         // 0 Base
         // 左下の角 = Tab、右下の角 = Esc（長押し マクロ）、L の右 = 左クリック、右の親指の Enter の右 = -
+        // F・H の長押し = スクロール、英数／かなの長押し = マウスのレイヤー
         default_layer {
             display-name = "Base";
             bindings = <
 &lt NUM Q          &kp W         &kp E         &kp R      &kp T                           &kp Y            &kp U       &kp I        &kp O         &lt FKEY P
-&kp A              &kp S         &kp D         &kp F      &kp G                           &kp H            &kp J       &kp K        &kp L         &mkp MB1
+&kp A              &kp S         &kp D         &lt_scroll SCROLL F &kp G                  &lt_scroll SCROLL H &kp J    &kp K        &kp L         &mkp MB1
 &mt LSHFT Z        &mt LCTRL X   &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &mt_left RCTRL PERIOD &mt_left RSHFT SLASH
 &kp TAB            &kp LGUI      &kp LALT      &kp BSPC   &lt NAV SPACE &td_eisu_kana    &lt SYM ENTER    &kp MINUS    &kp LALT     &kp DEL       &lt MACRO ESC
             >;
@@ -227,22 +247,27 @@
         };
 
         // 4 移動（Space の長押し）。右上は Bksp（数字のレイヤーと同じ位置。続けて何文字も消す）
-        // 上の段：↑ の左は Shift+Tab（前の項目へ）、右は Shift（矢印と合わせて範囲を選ぶ）
+        // 左手はマウスのレイヤー（9）と同じ。違うのは真ん中の段（win alt ctrl shift）だけ。Z＝shift、X＝ctrl は Base と同じ場所
+        //   下の段：C の位置 = 名前を変える（F2）、V の位置 = クリップボードの履歴（Win+V）、B の位置 = 貼り付け
+        // 右手の上の段：↑ の左は Shift+Tab（前の項目へ）、右は Shift（矢印と合わせて範囲を選ぶ）。左端のタスクビューはマウスのレイヤーと同じ場所
+        // 右手の下の段：PgUp・デスクトップ（Win+D）・エクスプローラー（Win+E）・スクショ・PgDn
+        //   ウィンドウを寄せるキーは置かない（左手の win を押さえて矢印で同じことができる）
+        // 右の親指の3つ目 = ファイル名を指定して実行（Win+R）、右下の角 = 画面のロック
         nav_layer {
             display-name = "移動";
             bindings = <
 &kp ESC            &kp LC(Z)     &kp LC(S)     &kp LC(Y)  &kp LC(X)                       &kp LG(TAB)      &kp LS(TAB)  &kp UP      &kp RSHFT     &kp BSPC
 &kp LGUI           &kp LALT      &kp LCTRL     &kp LSHFT  &kp LC(C)                       &kp HOME         &kp LEFT     &kp DOWN    &kp RIGHT     &kp END
-&trans             &trans        &trans        &trans     &kp LC(V)                       &kp LG(LS(S))     &kp LG(LEFT) &kp LG(UP)  &kp LG(DOWN)  &kp LG(RIGHT)
-&trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans      &trans        &kp LG(L)
+&kp LSHFT          &kp LCTRL     &kp F2        &kp LG(V)  &kp LC(V)                       &kp PG_UP        &kp LG(D)    &kp LG(E)   &kp LG(LS(S)) &kp PG_DN
+&trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &kp LG(R)   &trans        &kp LG(L)
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 5 マウス（ボールを動かすと自動で入る）
+        // 5 オートマウス（ボールを動かすと自動で入る。今は FrostOrtho_R.overlay で切ってあるので入らない）
         // &trans 以外のキーは押しても抜けない。&trans のキー（文字など）を押すと、その場で抜けてその文字が出る
         mouse_layer {
-            display-name = "マウス";
+            display-name = "オートマウス";
             bindings = <
 &kp ESC            &mkp MB2      &mkp MB3      &mkp MB1   &kp LC(X)                       &kp LG(TAB)      &mkp MB1     &mkp MB3      &mkp MB2     &mo FAST
 &trans             &trans        &trans        &trans     &kp LC(C)                       &trans           &mouse_gesture &trans     &mo PRECISE  &mo SCROLL
@@ -252,7 +277,7 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 6 スクロール（マウスのレイヤーで ; の右を押さえている間。ボールがスクロールになる。キーは置かない）
+        // 6 スクロール（Base の F・H の長押し、マウスのレイヤーの F の位置を押さえている間。ボールがスクロールになる。キーは置かない）
         scroll_layer {
             display-name = "スクロール";
             bindings = <
@@ -289,7 +314,25 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 9 精密（押さえている間だけ、ポインタを決まった遅さにする。値は FrostOrtho_R.overlay）
+        // 9 マウス（左の親指の 英数／かな を押さえている間。オートマウスではない）
+        // 左手は移動のレイヤーと同じ。違うのは真ん中の段だけ：ジェスチャー・高速・精密・スクロール（押さえたまま右の親指でボールを動かす）
+        // 右手（親指はボールの上）：
+        //   上の段：タスクビュー・左クリック・右クリック・中クリック・再読み込み（人差し指が左、中指が右）
+        //   真ん中の段：前のタブ・戻る・進む・次のタブ・左クリック（右端は Base と同じ左クリック）
+        //   下の段：タブを閉じる・開き直す・縮小・元の大きさ・拡大（JIS では Ctrl+; が拡大）
+        // 戻る・進むは、マウスの戻る・進むボタン（ブラウザでもエクスプローラーでも効く）
+        mouse_hold_layer {
+            display-name = "マウス";
+            bindings = <
+&kp ESC            &kp LC(Z)     &kp LC(S)     &kp LC(Y)  &kp LC(X)                       &kp LG(TAB)      &mkp MB1     &mkp MB2     &mkp MB3      &kp LC(R)
+&mouse_gesture     &mo FAST      &mo PRECISE   &mo SCROLL &kp LC(C)                       &kp LC(LS(TAB))  &mkp MB4     &mkp MB5     &kp LC(TAB)   &mkp MB1
+&kp LSHFT          &kp LCTRL     &kp F2        &kp LG(V)  &kp LC(V)                       &kp LC(W)        &kp LC(LS(T)) &kp LC(MINUS) &kp LC(N0) &kp LC(SEMI)
+&trans             &trans        &trans        &trans     &trans       &trans             &trans           &trans       &trans       &trans        &trans
+            >;
+            sensor-bindings = <&rsr_vol &rsr_trans>;
+        };
+
+        // 10 精密（押さえている間だけ、ポインタを決まった遅さにする。値は FrostOrtho_R.overlay）
         precise_layer {
             display-name = "精密";
             bindings = <
@@ -301,7 +344,7 @@
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
 
-        // 10 高速（押さえている間だけ、ポインタを決まった速さにする。値は FrostOrtho_R.overlay）
+        // 11 高速（押さえている間だけ、ポインタを決まった速さにする。値は FrostOrtho_R.overlay）
         fast_layer {
             display-name = "高速";
             bindings = <

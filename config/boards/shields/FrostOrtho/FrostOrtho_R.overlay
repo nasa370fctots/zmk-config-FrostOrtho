@@ -40,7 +40,7 @@
     // v34b：一時的に切っている（KeyDraft でマウスのレイヤーを「使わない」に。クリックは Base の L の右とコンボで）
     // 戻すときは、次の行の先頭の // を外す。下の番号や時間はそのまま残してある
     // temp-layer-enabled;
-    temp-layer = <5>; // マウスのレイヤー（KeyDraft の並びに合わせて、移動の隣の 5 番）
+    temp-layer = <5>; // オートマウスのレイヤー（KeyDraft の並びに合わせて、移動の隣の 5 番。英数／かなで入るマウスのレイヤーは 9 番で別）
     temp-layer-activation-delay-ms = <300>; // キー入力後300ms以内はAMLに切り替わらない（打っている最中に手が触れても入らない）
     temp-layer-deactivation-delay-ms = <5000>; // ボールが止まってから5秒で Base に戻る（0.8秒は早すぎた）。マウスのレイヤーに置いていないキーを押せば、その場で戻る
 };
@@ -61,28 +61,28 @@
 };
 
 / {
-    // 精密（レイヤー9を押さえている間、カーソル移動量をさらに7/18倍 → 実質250。ふだんの速さを変えても精密は変えないよう合わせる）
+    // 精密（レイヤー10を押さえている間、カーソル移動量をさらに7/18倍 → 実質250。ふだんの速さを変えても精密は変えないよう合わせる）
     precise_runtime_input_processor: precise_runtime_input_processor {
         compatible = "zmk,input-processor-runtime";
         processor-label = "precise";
         type = <INPUT_EV_REL>;
         x-codes = <INPUT_REL_X>;
         y-codes = <INPUT_REL_Y>;
-        active-layers = <BIT(9)>;
+        active-layers = <BIT(10)>;
         scale-multiplier = <7>;
         scale-divisor = <18>;
         track-remainders;
         #input-processor-cells = <0>;
     };
 
-    // 高速（レイヤー10を押さえている間、カーソル移動量をさらに7/3倍 → 実質1500。ふだんの速さを変えても高速は変えないよう合わせる）
+    // 高速（レイヤー11を押さえている間、カーソル移動量をさらに7/3倍 → 実質1500。ふだんの速さを変えても高速は変えないよう合わせる）
     fast_runtime_input_processor: fast_runtime_input_processor {
         compatible = "zmk,input-processor-runtime";
         processor-label = "fast";
         type = <INPUT_EV_REL>;
         x-codes = <INPUT_REL_X>;
         y-codes = <INPUT_REL_Y>;
-        active-layers = <BIT(10)>;
+        active-layers = <BIT(11)>;
         scale-multiplier = <7>;
         scale-divisor = <3>;
         track-remainders;
