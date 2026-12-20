@@ -28,7 +28,8 @@
 #define MOUSE   9
 #define PRECISE 10
 #define FAST    11
-// 長押しで Ctrl・Shift（Z＝Shift、X＝Ctrl、.＝Ctrl、/＝Shift。左右対称）
+// 長押しで Shift（Z と /）。Ctrl は親指で押す（左は alt の右、右は - の右）
+// マクロのレイヤー（8）は、いまは Base から入る手段なし（案F で esc の長押しをやめた）
 // 長押しで Ctrl・Shift（A・Z・-・/）
 // 打っている最中（直前のキーから 150ms 以内）は長押しとみなさず、文字として出す
 &mt {
@@ -193,7 +194,7 @@
             cw-binding = <&kp C_VOL_DN>;
             ccw-binding = <&kp C_VOL_UP>;
         };
-        // 右手の . と / の長押し（Ctrl・Shift）。押さえている間に「左手のキー」を押したときだけ長押しにする
+        // 右手の / の長押し（Shift）。押さえている間に「左手のキー」を押したときだけ長押しにする
         // 右手のキー（右の親指の Enter など）を重ねて押したときは、ふつうに打ったとみなす（「。」の直後の Enter が Ctrl+Enter にならないように）
         // 0.2 秒以上押さえ続けたときは、どのキーとでも長押しになる
         mt_left: mt_left {
@@ -219,8 +220,8 @@
             bindings = <
 &lt NUM Q          &kp W         &kp E         &kp R      &kp T                           &kp Y            &kp U       &kp I        &kp O         &lt FKEY P
 &kp A              &kp S         &kp D         &lt_scroll SCROLL F &kp G                  &lt_scroll SCROLL H &kp J    &kp K        &kp L         &mkp MB1
-&mt LSHFT Z        &mt LCTRL X   &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &mt_left RCTRL PERIOD &mt_left RSHFT SLASH
-&kp TAB            &kp LGUI      &kp LALT      &kp BSPC   &lt_space NAV SPACE &td_eisu_kana &lt SYM ENTER    &kp MINUS    &kp LALT     &kp DEL       &lt MACRO ESC
+&mt LSHFT Z        &kp X         &kp C         &kp V      &kp B                           &kp N            &kp M       &kp COMMA    &kp PERIOD            &mt_left RSHFT SLASH
+&kp TAB            &kp LGUI      &kp LALT      &kp LCTRL  &lt_space NAV SPACE &td_eisu_kana &lt SYM ENTER    &kp MINUS    &kp RCTRL    &kp LALT      &kp DEL
             >;
             sensor-bindings = <&rsr_vol &rsr_trans>;
         };
@@ -268,7 +269,7 @@
         };
 
         // 4 移動（Space の長押し）。右上は Bksp（数字のレイヤーと同じ位置。続けて何文字も消す）
-        // 左手はマウスのレイヤー（9）と同じ。違うのは真ん中の段（win alt ctrl shift）だけ。Z＝shift、X＝ctrl は Base と同じ場所
+        // 左手はマウスのレイヤー（9）と同じ。違うのは真ん中の段（win alt ctrl shift）だけ。Z＝shift は Base の長押しと同じ場所
         //   下の段：C の位置 = 名前を変える（F2）、V の位置 = クリップボードの履歴（Win+V）、B の位置 = 貼り付け
         // 右手の上の段：↑ の左は Shift+Tab（前の項目へ）、右は Shift（矢印と合わせて範囲を選ぶ）。左端のタスクビューはマウスのレイヤーと同じ場所
         // 右手の下の段：PgUp・デスクトップ（Win+D）・エクスプローラー（Win+E）・スクショ・PgDn
