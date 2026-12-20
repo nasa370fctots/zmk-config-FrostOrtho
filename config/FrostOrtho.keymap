@@ -132,7 +132,21 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&lt MOUSE LANG2>, <&kp LANG1>;
+            bindings = <&lt_mouse MOUSE LANG2>, <&kp LANG1>;
+        };
+
+        // 英数／かなの長押し＝マウスのレイヤー。精密・高速がすぐ効くように：
+        // hold-preferred：押さえている間にほかのキーを押したら、その瞬間に長押しと決める（balanced だと、押さえ続けるキーは時間切れまで待っていた）
+        // hold-while-undecided：押した瞬間からマウスのレイヤーに入る
+        // retro-tap は付けない（マウスを使って離したときに英数が出ないように）
+        lt_mouse: lt_mouse {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            quick-tap-ms = <0>;
+            hold-while-undecided;
+            bindings = <&mo>, <&kp>;
         };
 
         // Space の長押し＝移動。&lt と同じだが retro-tap は付けない
